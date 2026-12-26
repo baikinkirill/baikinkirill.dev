@@ -1,4 +1,7 @@
-import page from './_index/page';
-
-export default page;
-export * from './_index';
+export default function Home() {
+  return (
+    <main>
+      <h1>Hello World</h1>
+    </main>
+  );
+}

@@ -1,11 +1,13 @@
-FROM node:20-alpine AS base
+FROM node:26-alpine
 WORKDIR /app
-COPY . .
 
-RUN npm install
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci
+
+COPY . .
 RUN npm run build
 
-ENV NODE_ENV production
+ENV NODE_ENV=production
 
 EXPOSE 3000
 CMD ["npm", "start"]

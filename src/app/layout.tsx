@@ -1,10 +1,14 @@
-import React from 'react';
-import '@/shared/styles/globals.scss';
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-const AppLayout: Function = ({ children }: { children: React.ReactNode }) => (
+export const metadata: Metadata = {
+  title: "Hello World",
+};
+
+export default function RootLayout({ children }: { readonly children: ReactNode }) {
+  return (
     <html lang="en">
-        <body>{children}</body>
+      <body>{children}</body>
     </html>
-);
-
-export default AppLayout;
+  );
+}
