@@ -16,7 +16,6 @@ function target(line: string, index: number, links: Links) {
 
 export function attachLinks(host: HTMLElement, term: Terminal, editor: ReturnType<typeof attachEditor>) {
   const screen = host.querySelector(".xterm-screen");
-  let touch: { x: number; y: number } | null = null;
   let lastTap = -Infinity;
   let disposed = false;
 
@@ -33,38 +32,28 @@ export function attachLinks(host: HTMLElement, term: Terminal, editor: ReturnTyp
     else window.open(link.url, "_blank", "noopener,noreferrer");
   }
 
-  function start(event: PointerEvent) {
-    if (event.pointerType === "touch") touch = { x: event.clientX, y: event.clientY };
-  }
-
   // Touch has no hover: locate the tapped text in the visible buffer.
-  function end(event: PointerEvent) {
-    if (!touch || event.pointerType !== "touch" || !screen) return;
-    const { x, y } = touch;
-    touch = null;
-    if (Math.hypot(event.clientX - x, event.clientY - y) > 8) return;
+  function tap(x: number, y: number) {
+    if (!screen) return false;
     const box = screen.getBoundingClientRect();
     const row = Math.floor((y - box.top) * term.rows / box.height);
     const index = Math.floor((x - box.left) * term.cols / box.width);
     const buffer = term.buffer.active;
     const line = buffer.getLine(buffer.viewportY + row)?.translateToString(true) ?? "";
     const id = target(line, index, editor.links);
-    if (!id) return;
-    event.preventDefault();
+    if (!id) return false;
     lastTap = performance.now();
     activate(id);
+    return true;
   }
 
-  host.addEventListener("pointerdown", start);
-  host.addEventListener("pointerup", end);
   return {
+    tap,
     open(uri: string) {
       if (performance.now() - lastTap > 600 && uri.startsWith("profile:")) activate(uri.slice(8));
     },
     destroy() {
       disposed = true;
-      host.removeEventListener("pointerdown", start);
-      host.removeEventListener("pointerup", end);
     },
   };
 }

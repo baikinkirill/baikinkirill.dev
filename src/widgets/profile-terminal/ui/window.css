@@ -27,7 +27,10 @@
   --window-highlight: rgb(255 255 255 / .085);
   --window-shadow: 0 0 0 1px var(--window-seam), 0 4px 10px rgb(0 0 0 / .18), 0 26px 84px rgb(0 0 0 / .55);
 }
-html:has(dialog.profile-terminal[open]) { overflow: hidden; }
+html:has(dialog.profile-terminal[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 dialog.profile-terminal {
   --bar-height: 40px;
   --control-width: 22px;
@@ -52,6 +55,7 @@ dialog.profile-terminal {
 }
 dialog.profile-terminal[data-maximized] { border-radius: 0; box-shadow: none; }
 dialog.profile-terminal::backdrop {
+  touch-action: pinch-zoom;
   background: var(--window-shade, rgb(15 14 26 / .25));
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
@@ -167,6 +171,10 @@ dialog.profile-terminal[data-leaving]::backdrop { animation: backdrop-in 140ms e
 }
 .term-screen .xterm .xterm-viewport,
 .term-screen .xterm .composition-view { background-color: var(--tty-bg); }
+.term-content, .term-screen .xterm-viewport {
+  touch-action: pinch-zoom;
+  overscroll-behavior: none;
+}
 .term-screen .xterm {
   position: relative;
   width: 100%;
@@ -192,10 +200,12 @@ dialog.profile-terminal[data-leaving]::backdrop { animation: backdrop-in 140ms e
 dialog.profile-terminal:is([data-maximized],[data-compact]) .term-resizer { display: none; }
 dialog.profile-terminal[data-compact] { --window-padding: var(--space-3); }
 @media (pointer: coarse) {
-  dialog.profile-terminal { --bar-height: 48px; --control-width: 44px; --lens-size: 16px; }
-  .term-titlebar { padding-inline: var(--space-1); }
+  dialog.profile-terminal { --bar-height: 48px; --control-width: 26px; --lens-size: 16px; }
+  .term-titlebar {
+    padding-inline: var(--space-3);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
   .window-sign { opacity: .8; }
-  .term-titlebar { grid-template-columns: auto minmax(0, 1fr) auto; }
   .term-caption { justify-self: end; padding-inline: var(--space-3); }
 }
 @media (max-width: 480px) {

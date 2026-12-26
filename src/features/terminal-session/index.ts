@@ -3,6 +3,7 @@ import type { Profile } from "@/entities/profile";
 import { attachEditor } from "./editor";
 import { attachLinks } from "./links";
 import { banner } from "./render";
+import { attachTouch } from "./touch";
 
 export { shellIdentity } from "./render";
 
@@ -79,6 +80,7 @@ export async function openShell(
 
   const editor = attachEditor(term, profile, onExit);
   const links = attachLinks(host, term, editor);
+  const detachTouch = attachTouch(host, term, links.tap);
   let ready = false;
   let disposed = false;
   term.onResize(({ cols, rows }) => {
@@ -106,6 +108,7 @@ export async function openShell(
       if (disposed) return;
       disposed = true;
       observer.disconnect();
+      detachTouch();
       links.destroy();
       term.dispose();
       host.replaceChildren();
