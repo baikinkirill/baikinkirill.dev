@@ -1,0 +1,212 @@
+:root {
+  --tty-bg: #191b23;
+  --tty-fg: #d3d8e5;
+  --tty-white: #f0f3fb;
+  --tty-muted: #9da6bf;
+  --tty-green: #99dea4;
+  --tty-cyan: #85d8f3;
+  --tty-blue: #95afff;
+  --tty-red: #ff8e9b;
+  --tty-cursor: #e0e4ef;
+  --tty-selection: #404e71;
+  --window-bar: #ececee;
+  --window-title: #47474a;
+  --window-dot-red: #ff5f57;
+  --window-dot-yellow: #febc2e;
+  --window-dot-green: #28c840;
+  --window-shade: rgb(17 18 27 / .25);
+  --window-seam: rgb(12 13 21 / .23);
+  --window-highlight: rgb(255 255 255 / .54);
+  --window-shadow: 0 0 0 1px var(--window-seam), 0 3px 8px rgb(15 16 24 / .14), 0 24px 68px rgb(16 18 29 / .27);
+}
+:root[data-theme="dark"] {
+  --window-bar: #303138;
+  --window-title: #e2e2e6;
+  --window-seam: rgb(255 255 255 / .14);
+  --window-shade: rgb(5 4 11 / .48);
+  --window-highlight: rgb(255 255 255 / .085);
+  --window-shadow: 0 0 0 1px var(--window-seam), 0 4px 10px rgb(0 0 0 / .18), 0 26px 84px rgb(0 0 0 / .55);
+}
+html:has(dialog.profile-terminal[open]) { overflow: hidden; }
+dialog.profile-terminal {
+  --bar-height: 40px;
+  --control-width: 22px;
+  --lens-size: 13px;
+  --window-padding: var(--space-4);
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--window-shadow);
+  background: var(--tty-bg);
+  color: var(--tty-fg);
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  text-align: left;
+  color-scheme: dark;
+}
+dialog.profile-terminal[data-maximized] { border-radius: 0; box-shadow: none; }
+dialog.profile-terminal::backdrop {
+  background: var(--window-shade, rgb(15 14 26 / .25));
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+dialog.profile-terminal[open] { animation: window-in var(--motion-base) var(--ease-standard); }
+dialog.profile-terminal[open]::backdrop { animation: backdrop-in var(--motion-base) ease-out; }
+dialog.profile-terminal[data-leaving] { pointer-events: none; animation: window-in 140ms ease-in reverse forwards; }
+dialog.profile-terminal[data-leaving="minimize"] { animation: window-away 140ms ease-in forwards; }
+dialog.profile-terminal[data-leaving]::backdrop { animation: backdrop-in 140ms ease-in reverse forwards; }
+@keyframes window-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes window-away { to { opacity: 0; transform: scale(.76) translateY(7%); } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.term-window {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--bar-height) minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr);
+  height: 100%;
+  width: 100%;
+}
+.term-titlebar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  padding-inline: var(--space-3);
+  background: var(--window-bar);
+  color: var(--window-title);
+  box-shadow: inset 0 1px 0 var(--window-highlight), inset 0 -1px 0 rgb(0 0 0 / .17);
+  font-family: -apple-system, BlinkMacSystemFont, var(--font-body);
+  font-weight: 600;
+  font-size: .84375rem;
+  line-height: 1.25;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: default;
+}
+.term-titlebar:active { cursor: grabbing; }
+.term-caption {
+  min-width: 0;
+  display: flex;
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.term-size { font-weight: 500; font-variant-numeric: tabular-nums; }
+.term-size:not(:empty)::before { content: " — "; white-space: pre; }
+.window-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  flex: none;
+  height: 100%;
+}
+.window-button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-width);
+  height: var(--bar-height);
+  min-width: 0;
+  border: none;
+  padding: 0;
+  outline: 0;
+  background: transparent;
+  touch-action: manipulation;
+}
+.window-close { --lamp: var(--window-dot-red); }
+.window-minimize { --lamp: var(--window-dot-yellow); }
+.window-zoom { --lamp: var(--window-dot-green); }
+.window-lens {
+  display: grid;
+  place-items: center;
+  width: var(--lens-size);
+  height: var(--lens-size);
+  border-radius: 50%;
+  color: rgb(19 10 5 / .72);
+  background-color: var(--lamp);
+  box-shadow: inset 0 0 0 .7px rgb(0 0 0 / .16);
+  transition: filter var(--motion-fast);
+}
+.window-sign { --od-icon-size: var(--lens-size); opacity: 0; transition: opacity var(--motion-fast); }
+@media (hover: hover) {
+  .window-controls:hover .window-sign { opacity: 1; }
+}
+.window-button[data-pressed] .window-lens { filter: brightness(.78); }
+.window-button:is(:focus-visible,[data-focus-visible]) .window-lens { outline: 2px solid var(--window-title); outline-offset: 2px; }
+.window-button:is(:focus-visible,[data-focus-visible]) .window-sign { opacity: 1; }
+.term-content {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--window-padding) var(--space-2) var(--space-2) var(--window-padding);
+  color: var(--tty-fg);
+  background-color: var(--tty-bg);
+  cursor: text;
+}
+/* xterm.js creates its own .terminal.xterm. Only the dialog is a window. */
+.term-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--tty-bg);
+}
+.term-screen .xterm .xterm-viewport,
+.term-screen .xterm .composition-view { background-color: var(--tty-bg); }
+.term-screen .xterm {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--tty-bg);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  text-rendering: auto;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.term-screen .xterm-helper-textarea { font-size: 16px; }
+.term-screen .xterm-rows { text-align: left; }
+.term-resizer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+dialog.profile-terminal:is([data-maximized],[data-compact]) .term-resizer { display: none; }
+dialog.profile-terminal[data-compact] { --window-padding: var(--space-3); }
+@media (pointer: coarse) {
+  dialog.profile-terminal { --bar-height: 48px; --control-width: 44px; --lens-size: 16px; }
+  .term-titlebar { padding-inline: var(--space-1); }
+  .window-sign { opacity: .8; }
+  .term-titlebar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .term-caption { justify-self: end; padding-inline: var(--space-3); }
+}
+@media (max-width: 480px) {
+  .term-size { display: none; }
+  .term-titlebar { font-size: .8125rem; }
+  dialog.profile-terminal { --window-padding: var(--space-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.profile-terminal[open]::backdrop { animation: none !important; }
+}
+@media (forced-colors: active) {
+  .window-lens { border: 1px solid ButtonText; }
+  .window-sign { opacity: 1; }
+}

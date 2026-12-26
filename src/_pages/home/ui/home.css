@@ -1,0 +1,108 @@
+/* Equal flexible rows center the profile. The tools occupy real space on short screens. */
+.page {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  display: grid;
+  grid-template-rows: minmax(var(--top-room), 1fr) auto minmax(var(--top-room), 1fr);
+  background: var(--bg);
+  transition: background-color var(--motion-base) var(--ease-standard);
+}
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--grid-point) .76px, transparent 1.05px);
+  background-size: var(--grid-pitch) var(--grid-pitch);
+  background-position: center center;
+  mask-image: radial-gradient(ellipse 52% 58% at 50% 50%, transparent 3%, rgb(0 0 0 / var(--grid-dim)) 38%, black 97%);
+  -webkit-mask-image: radial-gradient(ellipse 52% 58% at 50% 50%, transparent 3%, rgb(0 0 0 / var(--grid-dim)) 38%, black 97%);
+}
+.page-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-self: start;
+  padding-inline: var(--page-gutter) max(var(--page-gutter), env(safe-area-inset-right));
+  padding-block-start: max(var(--space-8), env(safe-area-inset-top));
+}
+/* One visual column, with no fixed height on names or contact lists. */
+.identity {
+  --od-gap: 0;
+  place-self: center;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 70rem;
+  min-inline-size: 0;
+  padding-inline: max(var(--page-gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-block: var(--space-2) var(--space-5);
+  text-align: center;
+}
+.intro { --od-gap: var(--space-3); align-items: center; max-inline-size: 100%; }
+.intro h1 {
+  font-size: var(--name-size);
+  font-weight: 790;
+  line-height: 1.105;
+  letter-spacing: -.057em;
+  color: var(--name-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.name-long { font-size: calc(var(--name-size) * .85); }
+.name-extended { font-size: calc(var(--name-size) * .72); }
+.occupation {
+  color: var(--subtle);
+  font-size: var(--role-size);
+  font-weight: 500;
+  letter-spacing: -.026em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@media (max-width: 1023px) {
+  :root { --page-gutter: var(--container-gutter-tablet); --name-size: clamp(3rem, 7.3vw, 4rem); }
+  .page-tools { padding-block-start: max(var(--space-6), env(safe-area-inset-top)); }
+}
+@media (max-width: 767px) {
+  :root {
+    --top-room: 72px;
+    --page-gutter: var(--container-gutter-phone);
+    --name-size: clamp(2.375rem, 11.6vw, 3.75rem);
+    --role-size: clamp(1.0625rem, 4.55vw, 1.3125rem);
+    --logo-size: clamp(7.5rem, 34vw, 9.25rem);
+    --target: 44px;
+    --social-size: clamp(2rem, 8.95vw, 2.375rem);
+    --contact-gap: clamp(8px, calc((100vw - 328px) / 5), 16px);
+    --grid-pitch: 20px;
+  }
+  .page-tools { padding-block-start: max(var(--space-4), env(safe-area-inset-top)); }
+  .page::before { mask-size: 160% 100%; mask-position: center; }
+  .keycap { margin-block-end: var(--space-3); }
+  .intro { --od-gap: var(--space-2); }
+  .contacts { margin-block-start: var(--space-8); }
+}
+@media (max-width: 350px) {
+  .identity { padding-inline: var(--space-2); }
+  .contacts { max-width: 100%; }
+}
+@media (max-width: 319px) {
+  .contacts { max-width: 160px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  :root { --logo-size: 6rem; --name-size: 2.5rem; --role-size: 1.125rem; --top-room: 60px; --social-size: 2rem; --target: 44px; }
+  .page-tools { padding-block-start: max(var(--space-3), env(safe-area-inset-top)); }
+  .identity { padding-block: var(--space-1); }
+  .keycap { margin-block-end: var(--space-1); }
+  .intro { --od-gap: var(--space-1); }
+  .contacts { margin-block-start: var(--space-4); }
+}
+@media (forced-colors: active) {
+  .page::before { display: none; }
+  .theme-picker, .mode-button[aria-pressed="true"] { outline: 1px solid ButtonText; }
+  .contact { color: LinkText; }
+  .contact, .mode-button { forced-color-adjust: none; }
+  .mode-button { color: ButtonText; }
+  .theme-picker::before { box-shadow: none; background-color: Canvas; }
+}

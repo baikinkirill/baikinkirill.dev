@@ -1,0 +1,48 @@
+.keycap {
+  display: block;
+  width: var(--logo-size);
+  height: auto;
+  aspect-ratio: 10 / 9;
+  overflow: visible;
+  flex: none;
+  margin-block-end: var(--space-4);
+  pointer-events: none;
+}
+
+/* Only the key itself moves. The button never gets a rectangular outline. */
+.terminal-key,
+.terminal-key:is(:focus, :focus-visible, [data-focus-visible], :active, :hover) {
+  display: block;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--fg);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  line-height: 0;
+  cursor: pointer;
+}
+.terminal-key .keycap { transition: transform var(--motion-base) var(--ease-standard); }
+.terminal-key .key-housing {
+  transform-origin: 100px 152px;
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+.terminal-key .key-surface { transition: transform var(--motion-fast) var(--ease-standard); }
+.terminal-key .key-shadow { transition: opacity var(--motion-fast) var(--ease-standard); }
+.terminal-key[data-focus-visible] .key-surface [stroke="var(--key-glyph)"] { stroke: var(--accent); }
+@media (hover: hover) {
+  .terminal-key:is(:hover, [data-hovered]) .keycap { transform: translateY(-3px) rotate(3deg); }
+}
+.terminal-key:is(:active,[data-pressed],[aria-expanded=true]) .keycap { transform: translateY(2px); }
+.terminal-key:is(:active,[data-pressed],[aria-expanded=true]) .key-housing { transform: scaleY(.894); }
+.terminal-key:is(:active,[data-pressed],[aria-expanded=true]) .key-surface { transform: translateY(14px); }
+.terminal-key:is(:active,[data-pressed],[aria-expanded=true]) .key-shadow { opacity: .44; }
+@media (prefers-reduced-motion: reduce) {
+  .terminal-key .keycap, .terminal-key .key-housing, .terminal-key .key-surface { transform: none !important; }
+}

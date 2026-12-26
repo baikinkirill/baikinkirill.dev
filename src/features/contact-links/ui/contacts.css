@@ -1,0 +1,22 @@
+.contacts {
+  --od-gap: var(--contact-gap);
+  justify-content: center;
+  margin-block-start: calc(var(--space-8) + var(--space-2));
+  max-width: 100%;
+}
+.contact {
+  color: var(--contact-ink);
+  inline-size: var(--target);
+  block-size: var(--target);
+  transition: background-color var(--motion-fast), color var(--motion-fast), transform var(--motion-base) var(--ease-standard);
+}
+.social-glyph {
+  --od-icon-size: var(--social-size);
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .contact:is(:hover,[data-hovered]) { color: var(--ink-hover); transform: translateY(-3px); }
+}
+.contact[data-pressed] { transform: scale(.93); background-color: var(--hover-surface); }

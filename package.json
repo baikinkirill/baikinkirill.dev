@@ -6,21 +6,33 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
+		"test": "node --import tsx --test \"src/**/*.test.ts\"",
+		"lint:fsd": "steiger src",
 		"lint": "eslint .",
 		"typecheck": "next typegen && tsc --noEmit"
 	},
 	"dependencies": {
+		"@heroui/react": "3.2.9",
+		"@heroui/styles": "3.2.9",
+		"@xterm/addon-fit": "0.11.0",
+		"@xterm/xterm": "6.0.0",
 		"next": "16.5.3",
+		"next-themes": "0.4.6",
 		"react": "19.3.1",
-		"react-dom": "19.3.1"
+		"react-dom": "19.3.1",
+		"tailwindcss": "4.3.5",
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
+		"@feature-sliced/steiger-plugin": "0.9.0",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"@typescript/native": "npm:typescript@7.1.2",
 		"eslint": "10.17.0",
 		"eslint-config-next": "16.5.3",
+		"steiger": "0.11.0",
+		"tsx": "4.23.16",
 		"typescript": "npm:@typescript/typescript6@6.0.2"
 	},
 	"engines": {
