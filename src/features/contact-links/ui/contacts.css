@@ -6,15 +6,10 @@
 }
 .contact {
   color: var(--contact-ink);
+  font-size: var(--social-size);
   inline-size: var(--target);
   block-size: var(--target);
   transition: background-color var(--motion-fast), color var(--motion-fast), transform var(--motion-base) var(--ease-standard);
-}
-.social-glyph {
-  --od-icon-size: var(--social-size);
-  display: block;
-  overflow: hidden;
-  pointer-events: none;
 }
 @media (hover: hover) {
   .contact:is(:hover,[data-hovered]) { color: var(--ink-hover); transform: translateY(-3px); }

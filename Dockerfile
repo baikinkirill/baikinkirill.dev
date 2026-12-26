@@ -1,4 +1,4 @@
-FROM node:26-alpine
+FROM node:26-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json .npmrc ./
@@ -7,7 +7,5 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-ENV NODE_ENV=production
-
-EXPOSE 3000
-CMD ["npm", "start"]
+FROM scratch AS static
+COPY --from=build /app/out/ /

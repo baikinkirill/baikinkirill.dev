@@ -29,7 +29,6 @@
   transition: color var(--motion-fast), transform var(--motion-fast) var(--ease-standard);
 }
 .mode-button[aria-pressed="true"] { color: var(--track-active); }
-.theme-glyph { --od-icon-size: 20px; }
 .mode-button[data-pressed] { transform: scale(.92); }
 @media (hover: hover) {
   .mode-button:is(:hover,[data-hovered]) { color: var(--fg); }

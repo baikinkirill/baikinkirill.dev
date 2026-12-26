@@ -100,9 +100,10 @@
 }
 @media (forced-colors: active) {
   .page::before { display: none; }
-  .theme-picker, .mode-button[aria-pressed="true"] { outline: 1px solid ButtonText; }
   .contact { color: LinkText; }
   .contact, .mode-button { forced-color-adjust: none; }
   .mode-button { color: ButtonText; }
-  .theme-picker::before { box-shadow: none; background-color: Canvas; }
+  .theme-picker::before { box-shadow: none; background-color: Highlight; }
+  .mode-button[aria-pressed="true"] { color: HighlightText; }
+  :is(.mode-button, .contact):focus-visible svg { color: currentColor; scale: 1.2; }
 }

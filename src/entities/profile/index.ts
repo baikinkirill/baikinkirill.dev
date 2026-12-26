@@ -1,1 +1,1 @@
-export { contactLinks, type Profile } from "./model/profile";
+export { contactLinks, profile, type Profile } from "./model/profile";

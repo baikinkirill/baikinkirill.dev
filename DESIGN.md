@@ -12,8 +12,8 @@ gutters and the compact landscape layout. No extra navigation or sections.
   ink. Both retain the #ff385c key accent. Respect system and pinned themes.
 - HeroUI buttons: two 44px theme targets, original animated keycap and
   traffic lights. Keep hover, press, keyboard focus and reduced-motion states.
-- HeroUI links and tooltips: use the original contact strip in profile order,
-  52px targets on desktop and 44px on mobile. Hide missing contacts.
+- HeroUI links and tooltips: use Remix Icon from `react-icons/ri` in profile
+  order, with 52px targets on desktop and 44px on mobile. Hide missing contacts.
 - The key opens a native modal dialog with xterm.js. Preserve its size and
   session on hide/minimize, reset on close. Below 700px wide or 480px high
   the window fits the visual viewport with an 8px inset unless maximized.

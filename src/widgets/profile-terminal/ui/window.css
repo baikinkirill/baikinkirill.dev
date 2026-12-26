@@ -143,7 +143,7 @@ dialog.profile-terminal[data-leaving]::backdrop { animation: backdrop-in 140ms e
   .window-controls:hover .window-sign { opacity: 1; }
 }
 .window-button[data-pressed] .window-lens { filter: brightness(.78); }
-.window-button:is(:focus-visible,[data-focus-visible]) .window-lens { outline: 2px solid var(--window-title); outline-offset: 2px; }
+.window-button:focus-visible .window-lens { scale: 1.2; }
 .window-button:is(:focus-visible,[data-focus-visible]) .window-sign { opacity: 1; }
 .term-content {
   height: 100%;
@@ -207,6 +207,6 @@ dialog.profile-terminal[data-compact] { --window-padding: var(--space-3); }
   dialog.profile-terminal[open]::backdrop { animation: none !important; }
 }
 @media (forced-colors: active) {
-  .window-lens { border: 1px solid ButtonText; }
+  .window-lens { background: ButtonText; color: ButtonFace; }
   .window-sign { opacity: 1; }
 }

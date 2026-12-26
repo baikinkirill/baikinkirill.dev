@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
-		"start": "next start",
+		"preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory out",
 		"test": "node --import tsx --test \"src/**/*.test.ts\"",
 		"lint:fsd": "steiger src",
 		"lint": "eslint .",
@@ -20,8 +20,8 @@
 		"next-themes": "0.4.6",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
-		"tailwindcss": "4.3.5",
-		"zod": "4.6.7"
+		"react-icons": "5.7.0",
+		"tailwindcss": "4.3.5"
 	},
 	"devDependencies": {
 		"@feature-sliced/steiger-plugin": "0.9.0",
